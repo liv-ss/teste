@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fogos de Artifício</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .texto {
+            position: absolute;
+            color: white;
+            font-size: 4rem;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explosao 2s forwards ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes explosao {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(var(--tamanho)) translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="texto">I love you</div>
+
+    <script>
+        document.body.addEventListener('click', (event) => {
+            const numeroDeFogos = 50;  // Número de fogos
+            for (let i = 0; i < numeroDeFogos; i++) {
+                criaFogo(event);
+            }
+        });
+
+        function criaFogo(event) {
+            const fogo = document.createElement('div');
+            fogo.classList.add('firework');
+            document.body.appendChild(fogo);
+
+            const angulo = Math.random() * 360;
+            const distancia = Math.random() * 200 + 50;  // Distância dos fogos
+            const x = distancia * Math.cos(angulo);
+            const y = distancia * Math.sin(angulo);
+
+            // Variação de tamanho e cor
+            const tamanho = Math.random() * 3 + 2;  // Tamanho entre 2 e 5
+            const cor = `hsl(${Math.random() * 360}, 100%, ${Math.random() * 50 + 30}%)`;  // Cor mais vibrante
+
+            fogo.style.backgroundColor = cor;
+            fogo.style.setProperty('--tamanho', tamanho);
+            fogo.style.left = `${event.clientX - 5}px`;
+            fogo.style.top = `${event.clientY - 5}px`;
+            fogo.style.setProperty('--x', `${x}px`);
+            fogo.style.setProperty('--y', `${y}px`);
+
+            setTimeout(() => fogo.remove(), 2000); // Remove o fogo após a animação
+        }
+    </script>
+</body>
+</html>
